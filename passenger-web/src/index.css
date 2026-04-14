@@ -1,0 +1,63 @@
+:root {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #173351;
+  background:
+    radial-gradient(circle at top, rgba(255, 209, 120, 0.18), transparent 26%),
+    linear-gradient(180deg, #fff8ec 0%, #f3f8f5 52%, #f6fafc 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(23, 51, 81, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 51, 81, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at center, black 42%, transparent 88%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+#root {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+}

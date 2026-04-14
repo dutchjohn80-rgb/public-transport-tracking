@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Transport Tracker Backend",
+    "_postman_id": "71b16e63-7fd3-47f5-9b12-transport-tracker",
+    "description": "Postman collection for testing the Transport Tracker Laravel backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "route_id",
+      "value": "1"
+    },
+    {
+      "key": "driver_id",
+      "value": "2"
+    },
+    {
+      "key": "bus_id",
+      "value": "1"
+    },
+    {
+      "key": "trip_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Ping API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/ping"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Routes",
+      "item": [
+        {
+          "name": "List Routes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/routes"
+          }
+        },
+        {
+          "name": "Create Route",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arusha - Namanga\",\n  \"code\": \"ARU-NAM-02\",\n  \"origin\": \"Arusha\",\n  \"destination\": \"Namanga\",\n  \"distance_km\": 110.5,\n  \"estimated_duration_minutes\": 150,\n  \"is_active\": true\n}"
+            },
+            "url": "{{base_url}}/routes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buses",
+      "item": [
+        {
+          "name": "List Buses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/buses"
+          }
+        },
+        {
+          "name": "Create Bus",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"route_id\": {{route_id}},\n  \"driver_id\": {{driver_id}},\n  \"plate_number\": \"T 789 GHI\",\n  \"registration_number\": \"REG-ARU-003\",\n  \"bus_number\": \"BUS-003\",\n  \"capacity\": 48,\n  \"status\": \"idle\",\n  \"device_identifier\": \"device-bus-003\"\n}"
+            },
+            "url": "{{base_url}}/buses"
+          }
+        },
+        {
+          "name": "Get Latest Bus Location",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/buses/{{bus_id}}/location"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "List Active Trips",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/trips/active"
+          }
+        },
+        {
+          "name": "Start Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bus_id\": {{bus_id}},\n  \"driver_id\": {{driver_id}},\n  \"route_id\": {{route_id}},\n  \"start_latitude\": -3.386925,\n  \"start_longitude\": 36.682995,\n  \"notes\": \"Starting Arusha to Namanga morning trip\"\n}"
+            },
+            "url": "{{base_url}}/trips/start"
+          }
+        },
+        {
+          "name": "End Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"end_latitude\": -2.5519,\n  \"end_longitude\": 36.7838,\n  \"distance_meters\": 110500,\n  \"notes\": \"Trip completed successfully\"\n}"
+            },
+            "url": "{{base_url}}/trips/{{trip_id}}/end"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bus Locations",
+      "item": [
+        {
+          "name": "List Bus Locations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/bus-locations"
+          }
+        },
+        {
+          "name": "Send GPS Update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bus_id\": {{bus_id}},\n  \"trip_id\": {{trip_id}},\n  \"latitude\": -3.370000,\n  \"longitude\": 36.850000,\n  \"speed\": 68.5,\n  \"heading\": 92,\n  \"accuracy\": 5\n}"
+            },
+            "url": "{{base_url}}/bus-locations"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "Transport Tracker Backend Auth Ready",
+    "_postman_id": "1dd44f77-4a4e-4ab4-9f0c-transport-tracker-auth",
+    "description": "Postman collection for testing the Transport Tracker Laravel backend with Sanctum authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "auth_token",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": "driver1@tracker.test"
+    },
+    {
+      "key": "password",
+      "value": "password"
+    },
+    {
+      "key": "device_name",
+      "value": "postman-driver"
+    },
+    {
+      "key": "route_id",
+      "value": "1"
+    },
+    {
+      "key": "driver_id",
+      "value": "2"
+    },
+    {
+      "key": "bus_id",
+      "value": "1"
+    },
+    {
+      "key": "trip_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.collectionVariables.set('auth_token', data.token);",
+                  "    pm.collectionVariables.set('driver_id', data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"device_name\": \"{{device_name}}\"\n}"
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Reads",
+      "item": [
+        {
+          "name": "Ping API",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/ping"
+          }
+        },
+        {
+          "name": "List Routes",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/routes"
+          }
+        },
+        {
+          "name": "List Buses",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/buses"
+          }
+        },
+        {
+          "name": "List Active Trips",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/trips/active"
+          }
+        },
+        {
+          "name": "List Bus Locations",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/bus-locations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Driver Protected",
+      "item": [
+        {
+          "name": "Start Trip",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json();",
+                  "    pm.collectionVariables.set('trip_id', data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bus_id\": {{bus_id}},\n  \"driver_id\": {{driver_id}},\n  \"route_id\": {{route_id}},\n  \"start_latitude\": -3.386925,\n  \"start_longitude\": 36.682995,\n  \"notes\": \"Starting Arusha to Namanga morning trip\"\n}"
+            },
+            "url": "{{base_url}}/trips/start"
+          }
+        },
+        {
+          "name": "Send GPS Update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bus_id\": {{bus_id}},\n  \"trip_id\": {{trip_id}},\n  \"latitude\": -3.370000,\n  \"longitude\": 36.850000,\n  \"speed\": 68.5,\n  \"heading\": 92,\n  \"accuracy\": 5\n}"
+            },
+            "url": "{{base_url}}/bus-locations"
+          }
+        },
+        {
+          "name": "End Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"end_latitude\": -2.5519,\n  \"end_longitude\": 36.7838,\n  \"distance_meters\": 110500,\n  \"notes\": \"Trip completed successfully\"\n}"
+            },
+            "url": "{{base_url}}/trips/{{trip_id}}/end"
+          }
+        }
+      ]
+    }
+  ]
+}
